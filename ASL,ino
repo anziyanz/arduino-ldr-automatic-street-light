@@ -1,0 +1,26 @@
+#include <Adafruit_LEDBackpack.h>
+
+
+int ldr = A0;
+int led = 13;
+int sensorValue = 0;
+
+void setup() {
+  pinMode(led, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  sensorValue = analogRead(ldr);
+
+  Serial.println(sensorValue);
+
+  if (sensorValue < 500) {
+    digitalWrite(led, HIGH);
+  }
+  else {
+    digitalWrite(led, LOW);
+  }
+
+  delay(500);
+}
